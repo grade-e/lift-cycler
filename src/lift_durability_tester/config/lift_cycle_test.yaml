@@ -1,0 +1,76 @@
+lift:
+  states:
+    - down
+    - middle
+    - up
+    - unknown
+    - error
+
+  commands:
+    up:
+      enabled: true
+      target: up
+      valid_start_states: [down, middle]
+      expected_paths:
+        - [down, middle, up]
+        - [down, up]
+        - [middle, up]
+      optional_states: [middle]
+      middle_required: false
+
+    down:
+      enabled: true
+      target: down
+      valid_start_states: [up, middle]
+      expected_paths:
+        - [up, middle, down]
+        - [up, down]
+        - [middle, down]
+      optional_states: [middle]
+      middle_required: false
+
+    middle:
+      enabled: false
+      target: middle
+      valid_start_states: [up, down]
+      expected_paths:
+        - [up, middle]
+        - [down, middle]
+      optional_states: []
+      middle_required: false
+
+test:
+  repeat_count: 100
+  sequence: [up, down]
+
+  timing:
+    command_ack_timeout_sec: 1.0
+    first_transition_timeout_sec: 3.0
+    target_reach_timeout_sec: 10.0
+    settle_time_sec: 0.5
+    status_stable_time_sec: 0.3
+    status_timeout_sec: 1.0
+    poll_interval_sec: 0.05
+
+  failure_policy:
+    stop_on_first_failure: true
+    continue_on_warning: true
+    max_allowed_failures: 0
+
+safety:
+  final_state: down
+  return_to_final_state_on_success: true
+  return_to_final_state_on_failure: false
+
+interface:
+  command:
+    mode: topic
+    topic: /lift/command
+    message_type: std_msgs/String
+    command_field: command
+
+  status:
+    mode: topic
+    topic: /lift/status
+    message_type: std_msgs/String
+    status_field: state

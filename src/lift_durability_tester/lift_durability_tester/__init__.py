@@ -1,0 +1,1 @@
+"""Lift durability tester package."""
