@@ -10,6 +10,7 @@ from lift_durability_tester.cycle.cycle_result import CommandCycleResult
 
 FIELDNAMES = [
     "cycle_index",
+    "phase",
     "command",
     "start_state",
     "target_state",

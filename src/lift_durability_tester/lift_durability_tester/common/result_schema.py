@@ -34,6 +34,7 @@ class TestResult:
     error_code: str | None = None
     error_message: str | None = None
     summary: ResultSummary = field(default_factory=ResultSummary)
+    final_state_return: dict[str, Any] | None = None
     artifacts: dict[str, str] = field(
         default_factory=lambda: {
             "events": "events.jsonl",
